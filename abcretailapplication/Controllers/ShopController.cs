@@ -54,7 +54,7 @@ namespace abcretailapplication.Controllers
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", ex.Message);
+                TempData["Error"] = $"Could not place order: {ex.Message}";
                 return RedirectToAction("Index", "Cart");
             }
         }

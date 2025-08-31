@@ -34,6 +34,7 @@ namespace abcretailapplication.Services
             await _tableServiceClient.CreateTableIfNotExistsAsync("Admins");
             await _tableServiceClient.CreateTableIfNotExistsAsync("Products");
             await _tableServiceClient.CreateTableIfNotExistsAsync("Orders");
+            await _tableServiceClient.CreateTableIfNotExistsAsync("OrderItems");
 
             // Create blob containers if they don't exist
             if (GetBlobContainerClient("imagestorage") == null)

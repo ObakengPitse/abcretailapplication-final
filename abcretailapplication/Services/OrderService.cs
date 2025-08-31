@@ -18,7 +18,8 @@ namespace abcretailapplication.Services
 
         public async Task<Order> CreateOrderAsync(Order order, string customerId)
         {
-            var tableClient = _storageService.GetTableClient("Orders");
+            var ordersTableClient = _storageService.GetTableClient("Orders");
+            var orderItemsTableClient = _storageService.GetTableClient("OrderItems");
 
             // Calculate total and update product quantities
             double total = 0;
@@ -40,7 +41,17 @@ namespace abcretailapplication.Services
             order.TotalAmount = total;
             order.CustomerId = customerId;
 
-            await tableClient.AddEntityAsync(order);
+            // Save the main order record
+            await ordersTableClient.AddEntityAsync(order);
+
+            // Save each order item as a separate entity
+            foreach (var item in order.Items)
+            {
+                item.PartitionKey = order.Id; // Group items by OrderId
+                item.RowKey = item.ProductId; // Uniquely identify item within the order
+                item.OrderId = order.Id;
+                await orderItemsTableClient.AddEntityAsync(item);
+            }
 
             // Add order to queue for processing
             var queueClient = _storageService.GetQueueClient("order-queue");
@@ -52,23 +63,50 @@ namespace abcretailapplication.Services
 
         public async Task<List<Order>> GetCustomerOrdersAsync(string customerId)
         {
-            var tableClient = _storageService.GetTableClient("Orders");
-            return await tableClient.QueryAsync<Order>(o => o.CustomerId == customerId).ToListAsync();
+            var ordersTableClient = _storageService.GetTableClient("Orders");
+            var orderItemsTableClient = _storageService.GetTableClient("OrderItems");
+
+            var orders = await ordersTableClient.QueryAsync<Order>(o => o.CustomerId == customerId).ToListAsync();
+
+            foreach (var order in orders)
+            {
+                order.Items = await orderItemsTableClient.QueryAsync<OrderItem>(i => i.PartitionKey == order.Id).ToListAsync();
+            }
+
+            return orders;
         }
 
         public async Task<List<Order>> GetAllOrdersAsync()
         {
-            var tableClient = _storageService.GetTableClient("Orders");
-            return await tableClient.QueryAsync<Order>().ToListAsync();
+            var ordersTableClient = _storageService.GetTableClient("Orders");
+            var orderItemsTableClient = _storageService.GetTableClient("OrderItems");
+
+            var orders = await ordersTableClient.QueryAsync<Order>().ToListAsync();
+
+            foreach (var order in orders)
+            {
+                order.Items = await orderItemsTableClient.QueryAsync<OrderItem>(i => i.PartitionKey == order.Id).ToListAsync();
+            }
+
+            return orders;
         }
 
         public async Task<Order> GetOrderByIdAsync(string orderId, string partitionKey = "Order")
         {
-            var tableClient = _storageService.GetTableClient("Orders");
+            var ordersTableClient = _storageService.GetTableClient("Orders");
             try
             {
-                Response<Order> response = await tableClient.GetEntityAsync<Order>(partitionKey, orderId);
-                return response.Value;
+                Response<Order> response = await ordersTableClient.GetEntityAsync<Order>(partitionKey, orderId);
+                var order = response.Value;
+
+                if (order != null)
+                {
+                    // Now, fetch the associated order items
+                    var orderItemsTableClient = _storageService.GetTableClient("OrderItems");
+                    order.Items = await orderItemsTableClient.QueryAsync<OrderItem>(i => i.PartitionKey == orderId).ToListAsync();
+                }
+
+                return order;
             }
             catch (RequestFailedException ex) when (ex.Status == 404)
             {
