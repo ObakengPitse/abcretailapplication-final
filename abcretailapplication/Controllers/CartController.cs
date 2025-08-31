@@ -23,10 +23,25 @@ namespace abcretailapplication.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddToCart(string productId, int quantity = 1)
+        public async Task<IActionResult> AddToCart(string productId, int quantity = 1, string returnUrl = null)
         {
             await _cartService.AddToCartAsync(productId, quantity);
-            return RedirectToAction("Index");
+            TempData["Message"] = "Product added to cart!";
+
+            if (Url.IsLocalUrl(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
+            
+            return RedirectToAction("Index", "Shop");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> BuyNow(string productId, int quantity = 1)
+        {
+            await _cartService.AddToCartAsync(productId, quantity);
+            // Redirect to the cart page to begin checkout
+            return RedirectToAction("Index"); // This redirects to Cart/Index
         }
 
         [HttpPost]
