@@ -1,0 +1,35 @@
+﻿@model List<abcretailapplication.Models.Product>
+
+@{
+    ViewData["Title"] = "Shop";
+}
+
+<h2>Shop</h2>
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                @if (!string.IsNullOrEmpty(product.ImageUrl))
+                {
+                    <div class="p-2">
+                        <!-- Add padding wrapper -->
+                        <img class="card-img-top" src="@product.ImageUrl" alt="@product.Name" style="height:200px; object-fit:contain;">
+                    </div>
+                }
+                else
+                {
+                    <div class="card-img-top bg-light text-center d-flex align-items-center justify-content-center p-2" style="height:200px;">
+                        No Image
+                    </div>
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text">@product.Price.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</p>
+                    <a asp-action="Details" asp-route-id="@product.RowKey" class="btn btn-primary btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+
+    }
+</div>

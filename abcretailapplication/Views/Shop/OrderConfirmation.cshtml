@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<h2>Order Confirmation</h2>
+
+<div class="alert alert-success">
+    <strong>Thank you!</strong> Your order (<strong>@ViewBag.OrderId</strong>) has been placed successfully.
+</div>
+
+<a asp-action="Index" class="btn btn-primary">Continue Shopping</a>
+<a asp-action="OrderHistory" class="btn btn-secondary">View Order History</a>

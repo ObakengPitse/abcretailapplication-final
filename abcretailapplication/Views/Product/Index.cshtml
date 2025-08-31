@@ -1,0 +1,46 @@
+﻿@model List<Product>
+
+<h2>Product Management</h2>
+<a asp-action="Create" class="btn btn-success mb-3">Add New Product</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Category</th>
+            <th style="width:180px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <!-- Show product image -->
+                <td>
+                    @if (!string.IsNullOrEmpty(product.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" alt="@product.Name" class="img-thumbnail" style="max-width: 80px; max-height: 80px;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No Image</span>
+                    }
+                </td>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</td>
+                <td>@product.Quantity</td>
+                <td>@product.Category</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@product.RowKey" class="btn btn-primary btn-sm">Edit</a>
+                    <form asp-action="Delete" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@product.RowKey" />
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
