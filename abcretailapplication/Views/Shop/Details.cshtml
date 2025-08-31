@@ -21,13 +21,13 @@
         <h4>Price: @Model.Price.ToString("C")</h4>
         <p>@Model.Description</p>
 
-        <form asp-action="PlaceOrder" method="post">
-            <input type="hidden" name="ProductId" value="@Model.RowKey" />
-            <div class="form-group">
-                <label for="Quantity">Quantity</label>
-                <input type="number" name="Quantity" value="1" min="1" class="form-control" style="width:100px;">
+        <form asp-controller="Cart" asp-action="AddToCart" method="post">
+            <input type="hidden" name="productId" value="@Model.RowKey" />
+            <div class="form-group mb-3">
+                <label for="quantity">Quantity</label>
+                <input type="number" name="quantity" id="quantity" value="1" min="1" class="form-control" style="width:100px;">
             </div>
-            <button type="submit" class="btn btn-success">Buy Now</button>
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
         </form>
     </div>
 </div>

@@ -11,11 +11,13 @@ namespace abcretailapplication.Controllers
     {
         private readonly ProductService _productService;
         private readonly OrderService _orderService;
+        private readonly CartService _cartService;
 
-        public ShopController(ProductService productService, OrderService orderService)
+        public ShopController(ProductService productService, OrderService orderService, CartService cartService)
         {
             _productService = productService;
             _orderService = orderService;
+            _cartService = cartService;
         }
 
         [HttpGet]
@@ -34,18 +36,26 @@ namespace abcretailapplication.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> PlaceOrder(Order order)
+        public async Task<IActionResult> PlaceOrder()
         {
+            var cart = _cartService.GetCart();
+            if (cart.Items == null || !cart.Items.Any())
+            {
+                ModelState.AddModelError("", "Your cart is empty.");
+                return RedirectToAction("Index", "Cart");
+            }
+
             try
             {
                 var customerId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-                await _orderService.CreateOrderAsync(order, customerId);
-                return RedirectToAction("OrderConfirmation", new { id = order.Id });
+                var createdOrder = await _orderService.CreateOrderAsync(cart, customerId);
+                _cartService.ClearCart();
+                return RedirectToAction("OrderConfirmation", new { id = createdOrder.Id });
             }
             catch (Exception ex)
             {
                 ModelState.AddModelError("", ex.Message);
-                return RedirectToAction("Cart");
+                return RedirectToAction("Index", "Cart");
             }
         }
 

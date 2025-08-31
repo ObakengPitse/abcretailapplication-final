@@ -19,22 +19,21 @@ namespace abcretailapplication.Services
         public async Task<Order> CreateOrderAsync(Order order, string customerId)
         {
             var tableClient = _storageService.GetTableClient("Orders");
-            var productTableClient = _storageService.GetTableClient("Products");
 
             // Calculate total and update product quantities
             double total = 0;
             foreach (var item in order.Items)
             {
-                var product = await productTableClient.GetEntityAsync<Product>("Product", item.ProductId);
-                if (product.Value.Quantity < item.Quantity)
-                    throw new Exception($"Insufficient quantity for product {product.Value.Name}");
+                var product = await _productService.GetProductByIdAsync(item.ProductId);
+                if (product.Quantity < item.Quantity)
+                    throw new Exception($"Insufficient quantity for product {product.Name}");
 
                 // Update product quantity
-                product.Value.Quantity -= item.Quantity;
-                await productTableClient.UpdateEntityAsync(product.Value, ETag.All);
+                product.Quantity -= item.Quantity;
+                await _productService.UpdateProductAsync(product, null);
 
-                item.Price = product.Value.Price;
-                item.ProductName = product.Value.Name;
+                item.Price = product.Price;
+                item.ProductName = product.Name;
                 total += item.Price * item.Quantity;
             }
 

@@ -1,0 +1,101 @@
+﻿using abcretailapplication.Helpers;
+using abcretailapplication.Models;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace abcretailapplication.Services
+{
+    public class CartService
+    {
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ProductService _productService;
+        private const string CartSessionKey = "ShoppingCart";
+
+        private ISession Session => _httpContextAccessor.HttpContext.Session;
+
+        public CartService(IHttpContextAccessor httpContextAccessor, ProductService productService)
+        {
+            _httpContextAccessor = httpContextAccessor;
+            _productService = productService;
+        }
+
+        public async Task AddToCartAsync(string productId, int quantity)
+        {
+            var cart = GetCart();
+            var cartItem = cart.Items.FirstOrDefault(i => i.ProductId == productId);
+
+            if (cartItem != null)
+            {
+                cartItem.Quantity += quantity;
+            }
+            else
+            {
+                var product = await _productService.GetProductByIdAsync(productId);
+                if (product != null)
+                {
+                    cart.Items.Add(new OrderItem
+                    {
+                        ProductId = product.Id,
+                        ProductName = product.Name,
+                        Price = product.Price,
+                        Quantity = quantity
+                    });
+                }
+            }
+            UpdateCartInSession(cart);
+        }
+
+        public void RemoveFromCart(string productId)
+        {
+            var cart = GetCart();
+            var itemToRemove = cart.Items.FirstOrDefault(i => i.ProductId == productId);
+            if (itemToRemove != null)
+            {
+                cart.Items.Remove(itemToRemove);
+                UpdateCartInSession(cart);
+            }
+        }
+
+        public void UpdateQuantity(string productId, int quantity)
+        {
+            var cart = GetCart();
+            var cartItem = cart.Items.FirstOrDefault(i => i.ProductId == productId);
+
+            if (cartItem != null)
+            {
+                if (quantity > 0)
+                {
+                    cartItem.Quantity = quantity;
+                }
+                else
+                {
+                    cart.Items.Remove(cartItem);
+                }
+                UpdateCartInSession(cart);
+            }
+        }
+
+        public Order GetCart()
+        {
+            var cart = Session.Get<Order>(CartSessionKey);
+            if (cart == null)
+            {
+                cart = new Order { Items = new List<OrderItem>() };
+                UpdateCartInSession(cart);
+            }
+            return cart;
+        }
+
+        public void ClearCart()
+        {
+            Session.Remove(CartSessionKey);
+        }
+
+        private void UpdateCartInSession(Order cart)
+        {
+            cart.TotalAmount = cart.Items.Sum(item => item.Price * item.Quantity);
+            Session.Set(CartSessionKey, cart);
+        }
+    }
+}
