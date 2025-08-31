@@ -62,6 +62,20 @@ namespace abcretailapplication.Services
             return await tableClient.QueryAsync<Order>().ToListAsync();
         }
 
+        public async Task<Order> GetOrderByIdAsync(string orderId, string partitionKey = "Order")
+        {
+            var tableClient = _storageService.GetTableClient("Orders");
+            try
+            {
+                Response<Order> response = await tableClient.GetEntityAsync<Order>(partitionKey, orderId);
+                return response.Value;
+            }
+            catch (RequestFailedException ex) when (ex.Status == 404)
+            {
+                return null;
+            }
+        }
+
         public async Task UpdateOrderStatusAsync(string orderId, string status)
         {
             var tableClient = _storageService.GetTableClient("Orders");

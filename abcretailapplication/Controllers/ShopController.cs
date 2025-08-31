@@ -73,5 +73,19 @@ namespace abcretailapplication.Controllers
             ViewBag.OrderId = id;
             return View();
         }
+
+        [HttpGet]
+        public async Task<IActionResult> OrderDetail(string id)
+        {
+            var customerId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var order = await _orderService.GetOrderByIdAsync(id);
+
+            if (order == null || order.CustomerId != customerId)
+            {
+                return NotFound();
+            }
+
+            return View(order);
+        }
     }
 }
