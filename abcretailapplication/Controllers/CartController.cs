@@ -45,54 +45,63 @@ namespace abcretailapplication.Controllers
         public async Task<IActionResult> BuyNow(string productId, int quantity = 1)
         {
             var product = await _productService.GetProductByIdAsync(productId);
-            if (product == null)
-            {
-                return NotFound();
-            }
 
             var order = new Order
             {
-                Items = new List<OrderItem>
-                {
-                    new()
+                Items =
+                [
+                    new OrderItem
                     {
                         RowKey = product.RowKey,
                         ProductName = product.Name,
                         Price = product.Price,
                         Quantity = quantity
                     }
-                }
+                ]
             };
 
             _cartService.CalculateOrderTotals(order);
 
             TempData["BuyNowOrder"] = JsonSerializer.Serialize(order);
 
-            return RedirectToAction("Checkout");
+            return RedirectToAction("Checkout", new { isBuyNow = true });
         }
 
         [HttpGet]
-        public IActionResult Checkout()
+        public IActionResult Checkout(bool isBuyNow = false)
         {
-            Order model;
-            if (TempData.ContainsKey("BuyNowOrder"))
+            Order order;
+            ViewBag.IsBuyNow = isBuyNow;
+
+            if (isBuyNow)
             {
-                var orderJson = TempData["BuyNowOrder"] as string;
-                model = JsonSerializer.Deserialize<Order>(orderJson);
-                ViewBag.IsBuyNow = true;
-                TempData.Keep("BuyNowOrder");
-            }
-            else
-            {
-                model = _cartService.GetCart();
-                ViewBag.IsBuyNow = false;
-                if (model.Items == null || !model.Items.Any())
+                if (TempData["BuyNowOrder"] is string orderJson)
                 {
-                    TempData["Warning"] = "Your cart is empty.";
+                    order = JsonSerializer.Deserialize<Order>(orderJson);
+                    // Keep the data available for the next request, which is placing the order.
+                    TempData.Keep("BuyNowOrder");
+                }
+                else
+                {
+                    // This can happen if the user bookmarks/refreshes the BuyNow checkout URL.
+                    TempData["Warning"] = "Your 'Buy Now' session has expired. Please try again.";
                     return RedirectToAction("Index", "Shop");
                 }
             }
-            return View(model);
+            else
+            {
+                // This is a regular checkout from the main cart.
+                order = _cartService.GetCart();
+            }
+
+            // Centralized check for an empty order
+            if (order == null || !order.Items.Any())
+            {
+                TempData["Warning"] = "Your cart is empty.";
+                return RedirectToAction("Index", "Shop");
+            }
+
+            return View(order);
         }
 
         [HttpPost]

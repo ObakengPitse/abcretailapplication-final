@@ -47,9 +47,8 @@ namespace abcretailapplication.Services
             // Save each order item as a separate entity
             foreach (var item in order.Items)
             {
-                item.PartitionKey = order.RowKey; // Group items by OrderId
-                item.RowKey = item.RowKey; // Uniquely identify item within the order
-                item.RowKey = order.RowKey;
+                item.PartitionKey = order.RowKey; // Group items by the Order's RowKey (ID)
+                // The item's RowKey is assumed to be the ProductId, which should be unique per item in an order.
                 await orderItemsTableClient.AddEntityAsync(item);
             }
 

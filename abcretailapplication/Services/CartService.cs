@@ -81,11 +81,9 @@ namespace abcretailapplication.Services
         public Order GetCart()
         {
             var cart = Session.Get<Order>(CartSessionKey);
-            if (cart == null)
-            {
-                cart = new Order { Items = new List<OrderItem>() };
-                UpdateCartInSession(cart);
-            }
+            if (cart != null) return cart;
+            cart = new Order { Items = new List<OrderItem>() };
+            UpdateCartInSession(cart);
             return cart;
         }
 
@@ -97,8 +95,8 @@ namespace abcretailapplication.Services
         public Order CalculateOrderTotals(Order order)
         {
             order.SubtotalAmount = order.Items.Sum(item => item.Price * item.Quantity);
-            order.Tax = order.SubtotalAmount * (decimal)TaxRate;
-            order.DeliveryFee = order.Items.Any() ? (decimal)DeliveryFee : 0;
+            order.Tax = order.SubtotalAmount * TaxRate;
+            order.DeliveryFee = order.Items.Any() ? DeliveryFee : 0;
             order.GrandTotal = order.SubtotalAmount + order.Tax + order.DeliveryFee;
             return order;
         }
