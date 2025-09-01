@@ -28,7 +28,7 @@
             {{
                 <tr>
                     <td>@item.ProductName</td>
-                    <td>@item.Price.ToString("C")</td>
+                            <td>@item.Price.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</td>
                     <td>
                         <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="form-inline">
                             <input type="hidden" name="productId" value="@item.RowKey" />
@@ -36,7 +36,7 @@
                             <button type="submit" class="btn btn-sm btn-primary ml-1">Update</button>
                         </form>
                     </td>
-                    <td>@((item.Quantity * item.Price).ToString("C"))</td>
+                            <td>@((item.Quantity * item.Price).ToString("C", new System.Globalization.CultureInfo("en-ZA")))</td>
                     <td>
                         <form asp-controller="Cart" asp-action="RemoveFromCart" method="post">
                             <input type="hidden" name="productId" value="@item.RowKey" />
@@ -49,7 +49,7 @@
         <tfoot>
             <tr>
                 <td colspan="3" class="text-right"><strong>Total:</strong></td>
-                <td><strong>@Model.SubtotalAmount.ToString("C")</strong></td>
+                    <td><strong>@Model.SubtotalAmount.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</strong></td>
                 <td></td>
             </tr>
         </tfoot>

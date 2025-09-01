@@ -30,9 +30,9 @@
                     {
                         <tr>
                             <td>@item.ProductName</td>
-                            <td>@item.Price.ToString("C")</td>
+                            <td>@item.Price.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</td>
                             <td>@item.Quantity</td>
-                            <td>@((item.Quantity * item.Price).ToString("C"))</td>
+                            <td>@((item.Quantity * item.Price).ToString("C", new System.Globalization.CultureInfo("en-ZA")))</td>
                         </tr>
                     }
                 </tbody>
@@ -45,19 +45,19 @@
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item d-flex justify-content-between">
                             <span>Subtotal</span>
-                            <strong>@Model.SubtotalAmount.ToString("C")</strong>
+                            <strong>@Model.SubtotalAmount.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</strong>
                         </li>
                         <li class="list-group-item d-flex justify-content-between">
                             <span>Delivery</span>
-                            <strong>@Model.DeliveryFee.ToString("C")</strong>
+                            <strong>@Model.DeliveryFee.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</strong>
                         </li>
                         <li class="list-group-item d-flex justify-content-between">
                             <span>Tax (15%)</span>
-                            <strong>@Model.Tax.ToString("C")</strong>
+                            <strong>@Model.Tax.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</strong>
                         </li>
                         <li class="list-group-item d-flex justify-content-between bg-light">
                             <span class="font-weight-bold">Grand Total</span>
-                            <strong class="font-weight-bold">@Model.GrandTotal.ToString("C")</strong>
+                            <strong class="font-weight-bold">@Model.GrandTotal.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</strong>
                         </li>
                     </ul>
                     <hr />

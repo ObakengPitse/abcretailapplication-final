@@ -70,7 +70,7 @@ namespace abcretailapplication.Controllers
             await HttpContext.SignOutAsync("CustomerAuth");
             await HttpContext.SignOutAsync("AdminAuth");
             HttpContext.Session.Clear();
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Account", "Login");
         }
         
     }

@@ -28,7 +28,7 @@ else
                 <tr>
                     <td>@order.RowKey</td>
                     <td>@order.OrderDate.ToString("dd/MM/yyyy")</td>
-                    <td>@order.GrandTotal.ToString("C")</td>
+                    <td>@order.GrandTotal.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</td>
                     <td>@order.Status</td>
                     <td>
                         <a asp-action="OrderDetail" asp-route-id="@order.RowKey" class="btn btn-info btn-sm">View Details</a>

@@ -17,7 +17,7 @@
         <dd class="col-sm-9">@Model.Status</dd>
 
         <dt class="col-sm-3">Total</dt>
-        <dd class="col-sm-9">@Model.GrandTotal.ToString("C")</dd>
+        <dd class="col-sm-9">@Model.GrandTotal.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</dd>
     </dl>
 </div>
 
@@ -36,9 +36,9 @@
         {
             <tr>
                 <td>@item.ProductName</td>
-                <td>@item.Price.ToString("C")</td>
+                <td>@item.Price.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</td>
                 <td>@item.Quantity</td>
-                <td>@((item.Quantity * item.Price).ToString("C"))</td>
+                <td>@((item.Quantity * item.Price).ToString("C", new System.Globalization.CultureInfo("en-ZA")))</td>
             </tr>
         }
     </tbody>
