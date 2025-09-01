@@ -15,8 +15,8 @@ public class Product : ITableEntity
     public decimal Price { get; set; }
     public int Quantity { get; set; }
     [IgnoreDataMember]
-    public IFormFile ImageFile { get; set; }
-    public string ImageUrl { get; set; }
+    public IFormFile? ImageFile { get; set; }
+    public string? ImageUrl { get; set; }
     public string Category { get; set; }
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
     public DateTimeOffset? UpdatedAt { get; set; }

@@ -97,6 +97,74 @@ namespace abcretailapplication.Controllers
             var admins = await tableClient.QueryAsync<Admin>().ToListAsync();
             return View(admins);
         }
+        
+        [Authorize(AuthenticationSchemes = "AdminAuth", Roles = "SuperAdmin,Admin")]
+        [HttpGet]
+        public async Task<IActionResult> Products()
+        {
+            var products = await _productService.GetAllProductsAsync();
+            return View(products);
+        }
+
+        [Authorize(AuthenticationSchemes = "AdminAuth", Roles = "SuperAdmin,Admin")]
+        [HttpGet]
+        public IActionResult CreateProduct()
+        {
+            return View();
+        }
+
+        [Authorize(AuthenticationSchemes = "AdminAuth", Roles = "SuperAdmin,Admin")]
+        [HttpPost]
+        public async Task<IActionResult> CreateProduct(Product product)
+        {
+            if (ModelState.IsValid)
+            {
+                await _productService.AddProductAsync(product);
+                return RedirectToAction("Products");
+            }
+            return View(product);
+        }
+
+        [Authorize(AuthenticationSchemes = "AdminAuth", Roles = "SuperAdmin,Admin")]
+        [HttpGet]
+        public async Task<IActionResult> EditProduct(string id)
+        {
+            var product = await _productService.GetProductByIdAsync(id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+            return View(product);
+        }
+
+        [Authorize(AuthenticationSchemes = "AdminAuth", Roles = "SuperAdmin,Admin")]
+        [HttpPost]
+        public async Task<IActionResult> EditProduct(Product product)
+        {
+            if (ModelState.IsValid)
+            {
+                await _productService.UpdateProductAsync(product);
+                return RedirectToAction("Products");
+            }
+            return View(product);
+        }
+
+        [Authorize(AuthenticationSchemes = "AdminAuth", Roles = "SuperAdmin,Admin")]
+        [HttpPost]
+        public async Task<IActionResult> DeleteProduct(string id)
+        {
+            await _productService.DeleteProductAsync(id);
+            return RedirectToAction("Products");
+        }
+        
+        [Authorize(AuthenticationSchemes = "AdminAuth", Roles = "SuperAdmin,Admin")]
+        [HttpGet]
+        public async Task<IActionResult> ManageProducts()
+        {
+            var products = await _productService.GetAllProductsAsync();
+            return View(products);
+        }
+
 
         [HttpPost]
         public async Task<IActionResult> Logout()

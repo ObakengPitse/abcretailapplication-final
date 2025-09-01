@@ -1,7 +1,7 @@
 ﻿@model List<Product>
 
 <h2>Product Management</h2>
-<a asp-action="Create" class="btn btn-success mb-3">Add New Product</a>
+<a asp-controller="Admin" asp-action="CreateProduct" class="btn btn-success mb-3">Add New Product</a>
 
 <table class="table table-bordered table-striped">
     <thead class="thead-dark">
@@ -34,9 +34,8 @@
                 <td>@product.Quantity</td>
                 <td>@product.Category</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@product.RowKey" class="btn btn-primary btn-sm">Edit</a>
-                    <form asp-action="Delete" method="post" class="d-inline">
-                        <input type="hidden" name="id" value="@product.RowKey" />
+                    <a asp-controller="Admin" asp-action="EditProduct" asp-route-id="@product.RowKey" class="btn btn-primary btn-sm">Edit</a>
+                    <form asp-controller="Admin" asp-action="DeleteProduct" asp-route-id="@product.RowKey" method="post" class="d-inline">
                         <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
                     </form>
                 </td>

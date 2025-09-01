@@ -29,11 +29,11 @@ namespace abcretailapplication.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(Product product, IFormFile imageFile)
+        public async Task<IActionResult> Create(Product product)
         {
             try
             {
-                await _productService.AddProductAsync(product, imageFile);
+                await _productService.AddProductAsync(product);
                 return RedirectToAction("Index", new { message = "Product created successfully" });
             }
             catch (Exception ex)
@@ -54,11 +54,11 @@ namespace abcretailapplication.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit(Product product, IFormFile imageFile)
+        public async Task<IActionResult> Edit(Product product)
         {
             try
             {
-                await _productService.UpdateProductAsync(product, imageFile);
+                await _productService.UpdateProductAsync(product);
                 return RedirectToAction("Index", new { message = "Product updated successfully" });
             }
             catch (Exception ex)

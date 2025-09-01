@@ -31,7 +31,7 @@ namespace abcretailapplication.Services
 
                 // Update product quantity
                 product.Quantity -= item.Quantity;
-                await _productService.UpdateProductAsync(product, null);
+                await _productService.UpdateProductAsync(product);
 
                 item.Price = product.Price;
                 item.ProductName = product.Name;

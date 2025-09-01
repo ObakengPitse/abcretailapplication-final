@@ -26,6 +26,7 @@
                 <div class="card-body">
                     <h5 class="card-title">@product.Name</h5>
                     <p class="card-text">@product.Price.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</p>
+                    <p class="card-text">Available: @product.Quantity</p>
                 </div>
                 <div class="card-footer bg-white border-top-0">
                     <div class="d-flex justify-content-between align-items-center">

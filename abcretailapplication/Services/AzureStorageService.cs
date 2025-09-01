@@ -1,5 +1,6 @@
 ﻿using Azure.Data.Tables;
 using Azure.Storage.Blobs;
+using Azure.Storage.Blobs.Models;
 using Azure.Storage.Queues;
 
 namespace abcretailapplication.Services
@@ -36,8 +37,11 @@ namespace abcretailapplication.Services
             await _tableServiceClient.CreateTableIfNotExistsAsync("Orders");
             await _tableServiceClient.CreateTableIfNotExistsAsync("OrderItems");
 
-            // Create blob containers if they don't exist
-            await GetBlobContainerClient("imagestorage").CreateIfNotExistsAsync();
+            // Create blob containers if they don't exist and set public access
+            var imageContainerClient = GetBlobContainerClient("imagestorage");
+            await imageContainerClient.CreateIfNotExistsAsync();
+            await imageContainerClient.SetAccessPolicyAsync(PublicAccessType.BlobContainer);
+
             await GetBlobContainerClient("customer-files").CreateIfNotExistsAsync();
 
             // Create queues if they don't exist

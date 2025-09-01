@@ -15,18 +15,21 @@ public class ProductService
             
     }
 
-    public async Task<Product> AddProductAsync(Product product, IFormFile imageFile)
+    public async Task<Product> AddProductAsync(Product product)
     {
         var tableClient = _storageService.GetTableClient("Products");
+        product.PartitionKey = "Product";
+        product.RowKey = Guid.NewGuid().ToString();
+        product.CreatedAt = DateTime.UtcNow;
 
         // Upload image if provided
-        if (imageFile != null && imageFile.Length > 0)
+        if (product.ImageFile is { Length: > 0 })
         {
             var blobContainer = _storageService.GetBlobContainerClient("imagestorage");
-            var fileName = $"{product.RowKey}_{imageFile.FileName}";
+            var fileName = $"{product.RowKey}_{product.ImageFile.FileName}";
             var blobClient = blobContainer.GetBlobClient(fileName);
 
-            using (var stream = imageFile.OpenReadStream())
+            await using (var stream = product.ImageFile.OpenReadStream())
             {
                 await blobClient.UploadAsync(stream, true);
             }
@@ -38,18 +41,18 @@ public class ProductService
         return product;
     }
 
-    public async Task<Product> UpdateProductAsync(Product product, IFormFile imageFile = null)
+    public async Task<Product> UpdateProductAsync(Product product)
     {
         var tableClient = _storageService.GetTableClient("Products");
 
         // Upload new image if provided
-        if (imageFile != null && imageFile.Length > 0)
+        if (product.ImageFile is { Length: > 0 })
         {
             var blobContainer = _storageService.GetBlobContainerClient("imagestorage");
-            var fileName = $"{product.RowKey}_{imageFile.FileName}";
+            var fileName = $"{product.RowKey}_{product.ImageFile.FileName}";
             var blobClient = blobContainer.GetBlobClient(fileName);
 
-            using (var stream = imageFile.OpenReadStream())
+            await using (var stream = product.ImageFile.OpenReadStream())
             {
                 await blobClient.UploadAsync(stream, true);
             }
