@@ -1,0 +1,19 @@
+﻿using Azure;
+using Azure.Data.Tables;
+
+namespace abcretailapplication.Models;
+
+public class OrderItem : ITableEntity
+{
+    public string OrderId { get; set; }
+    public string ProductId { get; set; }
+    public string ProductName { get; set; }
+    public int Quantity { get; set; }
+    public decimal Price { get; set; }
+
+    // ITableEntity implementation
+    public string PartitionKey { get; set; } // Will be OrderId
+    public string RowKey { get; set; } // Will be ProductId
+    public DateTimeOffset? Timestamp { get; set; }
+    public ETag ETag { get; set; }
+}

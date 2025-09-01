@@ -1,8 +1,9 @@
-﻿using abcretailapplication.Models;
+﻿﻿using abcretailapplication.Models;
 using abcretailapplication.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using System.Text.Json;
 
 namespace abcretailapplication.Controllers
 {
@@ -56,6 +57,38 @@ namespace abcretailapplication.Controllers
             {
                 TempData["Error"] = $"Could not place order: {ex.Message}";
                 return RedirectToAction("Index", "Cart");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> PlaceBuyNowOrder()
+        {
+            if (!TempData.ContainsKey("BuyNowOrder"))
+            {
+                TempData["Error"] = "Your session has expired. Please try again.";
+                return RedirectToAction("Index", "Shop");
+            }
+
+            var orderJson = TempData["BuyNowOrder"] as string;
+            var order = JsonSerializer.Deserialize<Order>(orderJson);
+
+            if (order.Items == null || !order.Items.Any())
+            {
+                TempData["Error"] = "There was a problem with your order. Please try again.";
+                return RedirectToAction("Index", "Shop");
+            }
+
+            try
+            {
+                var customerId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                var createdOrder = await _orderService.CreateOrderAsync(order, customerId);
+                return RedirectToAction("OrderConfirmation", new { id = createdOrder.Id });
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = $"Could not place order: {ex.Message}";
+                TempData.Keep("BuyNowOrder");
+                return RedirectToAction("Checkout", "Cart");
             }
         }
 

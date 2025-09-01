@@ -1,5 +1,7 @@
-﻿using Azure.Data.Tables;
-using Azure;
+﻿using Azure;
+using Azure.Data.Tables;
+using System;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace abcretailapplication.Models
@@ -8,37 +10,21 @@ namespace abcretailapplication.Models
     {
         public string Id { get; set; } = Guid.NewGuid().ToString();
         public string CustomerId { get; set; }
-        public string CustomerEmail { get; set; }
+        
         [IgnoreDataMember]
         public List<OrderItem> Items { get; set; } = new List<OrderItem>();
-        public double TotalAmount { get; set; }
-        public string Status { get; set; } = "Pending";
+
+        public decimal TotalAmount { get; set; } // This will act as the subtotal
+        public decimal Tax { get; set; }
+        public decimal DeliveryFee { get; set; }
+        public decimal GrandTotal { get; set; }
+
         public DateTime OrderDate { get; set; } = DateTime.UtcNow;
+        public string Status { get; set; } = "Pending";
 
-        // ITableEntity implementation
-        public string PartitionKey { get; set; }
-        public string RowKey { get; set; }
-        public DateTimeOffset? Timestamp { get; set; }
-        public ETag ETag { get; set; }
-
-        public Order()
-        {
-            PartitionKey = "Order";
-            RowKey = Id;
-        }
-    }
-
-    public class OrderItem : ITableEntity
-    {
-        public string OrderId { get; set; }
-        public string ProductId { get; set; }
-        public string ProductName { get; set; }
-        public int Quantity { get; set; }
-        public double Price { get; set; }
-
-        // ITableEntity implementation
-        public string PartitionKey { get; set; } // Will be OrderId
-        public string RowKey { get; set; } // Will be ProductId
+        // ITableEntity properties
+        public string PartitionKey { get; set; } = "Order";
+        public string RowKey { get => Id; set => Id = value; }
         public DateTimeOffset? Timestamp { get; set; }
         public ETag ETag { get; set; }
     }

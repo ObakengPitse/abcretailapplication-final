@@ -11,6 +11,8 @@ namespace abcretailapplication.Services
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ProductService _productService;
         private const string CartSessionKey = "ShoppingCart";
+        private const decimal TaxRate = 0.15m; // 15% tax
+        private const decimal DeliveryFee = 50.00m; // Fixed delivery fee
 
         private ISession Session => _httpContextAccessor.HttpContext.Session;
 
@@ -92,9 +94,18 @@ namespace abcretailapplication.Services
             Session.Remove(CartSessionKey);
         }
 
+        public Order CalculateOrderTotals(Order order)
+        {
+            order.TotalAmount = order.Items.Sum(item => item.Price * item.Quantity);
+            order.Tax = order.TotalAmount * TaxRate;
+            order.DeliveryFee = order.Items.Any() ? DeliveryFee : 0;
+            order.GrandTotal = order.TotalAmount + order.Tax + order.DeliveryFee;
+            return order;
+        }
+
         private void UpdateCartInSession(Order cart)
         {
-            cart.TotalAmount = cart.Items.Sum(item => item.Price * item.Quantity);
+            CalculateOrderTotals(cart);
             Session.Set(CartSessionKey, cart);
         }
     }
