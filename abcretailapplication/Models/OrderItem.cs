@@ -9,7 +9,7 @@ public class OrderItem : ITableEntity
     public string ProductName { get; set; }
     public int Quantity { get; set; }
     [Column(TypeName = "decimal(18, 2)")]
-    public decimal Price { get; set; }
+    public double Price { get; set; }
 
     // ITableEntity implementation
     public string PartitionKey { get; set; } // Will be OrderId

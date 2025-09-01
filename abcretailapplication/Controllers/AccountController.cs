@@ -47,18 +47,13 @@ namespace abcretailapplication.Controllers
         public async Task<IActionResult> Login(string email, string password)
         {
             var customer = await _authService.LoginCustomerAsync(email, password);
-            if (customer == null)
-            {
-                ModelState.AddModelError("", "Invalid email or password");
-                return View();
-            }
 
             // Set authentication cookie
             var claims = new List<Claim>
         {
-            new Claim(ClaimTypes.NameIdentifier, customer.RowKey),
-            new Claim(ClaimTypes.Email, customer.Email),
-            new Claim(ClaimTypes.Role, "Customer")
+            new(ClaimTypes.NameIdentifier, customer.RowKey),
+            new(ClaimTypes.Email, customer.Email),
+            new(ClaimTypes.Role, "Customer")
         };
 
             var identity = new ClaimsIdentity(claims, "CustomerAuth");
@@ -69,10 +64,14 @@ namespace abcretailapplication.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             await HttpContext.SignOutAsync("CustomerAuth");
+            await HttpContext.SignOutAsync("AdminAuth");
+            HttpContext.Session.Clear();
             return RedirectToAction("Index", "Home");
         }
+        
     }
 }

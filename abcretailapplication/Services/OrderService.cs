@@ -22,7 +22,7 @@ namespace abcretailapplication.Services
             var orderItemsTableClient = _storageService.GetTableClient("OrderItems");
 
             // Calculate total and update product quantities
-            decimal total = 0;
+            double total = 0;
             foreach (var item in order.Items)
             {
                 var product = await _productService.GetProductByIdAsync(item.RowKey);
