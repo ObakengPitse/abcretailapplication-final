@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("abcretailapplication")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d522a117ccbe801c8de884e5236a884605c1b10d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f5904c1c627e7365b56b852346a709c1dc20d3ce")]
 [assembly: System.Reflection.AssemblyProductAttribute("abcretailapplication")]
 [assembly: System.Reflection.AssemblyTitleAttribute("abcretailapplication")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
