@@ -5,12 +5,20 @@
       "PackagePath": "staticwebassets\\abcretailapplication.dvg8dor3kw.bundle.scp.css"
     },
     {
+      "Id": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\css\\admin.css",
+      "PackagePath": "staticwebassets\\css\\admin.css"
+    },
+    {
       "Id": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
     {
       "Id": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\favicon.ico",
       "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\js\\admin.js",
+      "PackagePath": "staticwebassets\\js\\admin.js"
     },
     {
       "Id": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\js\\site.js",

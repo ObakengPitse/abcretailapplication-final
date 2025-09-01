@@ -74,6 +74,12 @@ public class ProductService
         return await tableClient.QueryAsync<Product>().ToListAsync();
     }
 
+    public async Task<int> GetTotalProductsAsync()
+    {
+        var products = await GetAllProductsAsync();
+        return products.Count;
+    }
+
     public async Task<Product> GetProductByIdAsync(string productId)
     {
         var tableClient = _storageService.GetTableClient("Products");

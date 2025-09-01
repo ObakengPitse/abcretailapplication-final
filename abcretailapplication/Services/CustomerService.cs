@@ -5,23 +5,13 @@ using System.Linq.Expressions;
 
 namespace abcretailapplication.Services
 {
-    public interface ICustomerService
-    {
-        Task<Customer> GetCustomerAsync(string id);
-        Task<IEnumerable<Customer>> GetAllCustomersAsync();
-        Task<IEnumerable<Customer>> GetCustomersByQueryAsync(Expression<Func<Customer, bool>> filter);
-        Task<Customer> CreateCustomerAsync(Customer customer);
-        Task<Customer> UpdateCustomerAsync(Customer customer);
-        Task DeleteCustomerAsync(string id);
-    }
-
-    public class CustomerService : ICustomerService
+    public class CustomerService
     {
         private readonly TableClient _tableClient;
 
         public CustomerService(IConfiguration configuration)
         {
-            var connectionString = configuration.GetConnectionString("AzureTableStorage");
+            var connectionString = configuration.GetConnectionString("AzureStorage");
             var tableServiceClient = new TableServiceClient(connectionString);
             _tableClient = tableServiceClient.GetTableClient("Customers");
             _tableClient.CreateIfNotExists();
@@ -48,6 +38,12 @@ namespace abcretailapplication.Services
                 customers.Add(customer);
             }
             return customers;
+        }
+
+        public async Task<int> GetTotalCustomersAsync()
+        {
+            var customers = await GetAllCustomersAsync();
+            return customers.Count();
         }
 
         public async Task<IEnumerable<Customer>> GetCustomersByQueryAsync(Expression<Func<Customer, bool>> filter)

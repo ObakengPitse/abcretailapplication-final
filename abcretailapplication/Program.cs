@@ -22,7 +22,7 @@ builder.Services.AddScoped<ProductService>();
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<AdminSeeder>();
-builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<CustomerService>();
 
 // Configure authentication
 builder.Services.AddAuthentication(options =>

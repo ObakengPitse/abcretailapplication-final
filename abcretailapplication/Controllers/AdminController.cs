@@ -11,11 +11,17 @@ namespace abcretailapplication.Controllers
     {
         private readonly AuthService _authService;
         private readonly AzureStorageService _storageService;
+        private readonly CustomerService _customerService;
+        private readonly ProductService _productService;
+        private readonly OrderService _orderService;
 
-        public AdminController(AuthService authService, AzureStorageService storageService)
+        public AdminController(AuthService authService, AzureStorageService storageService, CustomerService customerService, ProductService productService, OrderService orderService)
         {
             _authService = authService;
             _storageService = storageService;
+            _customerService = customerService;
+            _productService = productService;
+            _orderService = orderService;
         }
 
         [HttpGet]
@@ -51,8 +57,12 @@ namespace abcretailapplication.Controllers
 
         [Authorize(AuthenticationSchemes = "AdminAuth", Roles = "SuperAdmin,Admin")]
         [HttpGet]
-        public IActionResult Dashboard()
+        public async Task<IActionResult> Dashboard()
         {
+            ViewBag.TotalCustomers = await _customerService.GetTotalCustomersAsync();
+            ViewBag.TotalProducts = await _productService.GetTotalProductsAsync();
+            ViewBag.TotalOrders = await _orderService.GetTotalOrdersAsync();
+            ViewBag.PendingOrders = await _orderService.GetPendingOrdersCountAsync();
             return View();
         }
 

@@ -91,6 +91,19 @@ namespace abcretailapplication.Services
             return orders;
         }
 
+        public async Task<int> GetTotalOrdersAsync()
+        {
+            var orders = await GetAllOrdersAsync();
+            return orders.Count;
+        }
+
+        public async Task<int> GetPendingOrdersCountAsync()
+        {
+            var ordersTableClient = _storageService.GetTableClient("Orders");
+            var pendingOrders = await ordersTableClient.QueryAsync<Order>(o => o.Status == "Pending").ToListAsync();
+            return pendingOrders.Count;
+        }
+
         public async Task<Order> GetOrderByIdAsync(string orderId, string partitionKey = "Order")
         {
             var ordersTableClient = _storageService.GetTableClient("Orders");

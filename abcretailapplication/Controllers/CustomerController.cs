@@ -9,10 +9,10 @@ namespace abcretailapplication.Controllers
     [Route("api/[controller]")]
     public class CustomersController : ControllerBase
     {
-        private readonly ICustomerService _customerService;
+        private readonly CustomerService _customerService;
         private readonly ILogger<CustomersController> _logger;
 
-        public CustomersController(ICustomerService customerService, ILogger<CustomersController> logger)
+        public CustomersController(CustomerService customerService, ILogger<CustomersController> logger)
         {
             _customerService = customerService;
             _logger = logger;

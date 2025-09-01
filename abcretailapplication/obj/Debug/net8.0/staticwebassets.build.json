@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "Fbrtws/lqfe4m7Ok4aDLYMthueou1HEIAxLk61+00/c=",
+  "Hash": "ZegWVoy78q2vrs8HPoR5ewr41Nn96BBAaufwcGnruns=",
   "Source": "abcretailapplication",
   "BasePath": "_content/abcretailapplication",
   "Mode": "Default",
@@ -59,6 +59,27 @@
       "OriginalItemSpec": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\abcretailapplication.bundle.scp.css"
     },
     {
+      "Identity": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\css\\admin.css",
+      "SourceId": "abcretailapplication",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\",
+      "BasePath": "_content/abcretailapplication",
+      "RelativePath": "css/admin#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "8mkk8dom7t",
+      "Integrity": "oP77YFIZ6lToCDoXEZnPVIytaj1zx8Wn3gBHy1WkBJo=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\admin.css"
+    },
+    {
       "Identity": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\css\\site.css",
       "SourceId": "abcretailapplication",
       "SourceType": "Discovered",
@@ -99,6 +120,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\favicon.ico"
+    },
+    {
+      "Identity": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\js\\admin.js",
+      "SourceId": "abcretailapplication",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\",
+      "BasePath": "_content/abcretailapplication",
+      "RelativePath": "js/admin#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "k22iidtui1",
+      "Integrity": "BC91p4HtWQfSsS+bUOM5dPXfuL4jpvn5sie0GZoNVzw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\admin.js"
     },
     {
       "Identity": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\js\\site.js",
@@ -1485,6 +1527,88 @@
       ]
     },
     {
+      "Route": "css/admin.8mkk8dom7t.css",
+      "AssetFile": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\css\\admin.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1823"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"oP77YFIZ6lToCDoXEZnPVIytaj1zx8Wn3gBHy1WkBJo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Sep 2025 14:35:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "8mkk8dom7t"
+        },
+        {
+          "Name": "label",
+          "Value": "css/admin.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-oP77YFIZ6lToCDoXEZnPVIytaj1zx8Wn3gBHy1WkBJo="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin.css",
+      "AssetFile": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\css\\admin.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1823"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"oP77YFIZ6lToCDoXEZnPVIytaj1zx8Wn3gBHy1WkBJo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Sep 2025 14:35:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-oP77YFIZ6lToCDoXEZnPVIytaj1zx8Wn3gBHy1WkBJo="
+        }
+      ]
+    },
+    {
       "Route": "css/site.c2tiyv64ts.css",
       "AssetFile": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\css\\site.css",
       "Selectors": [],
@@ -1645,6 +1769,88 @@
         {
           "Name": "integrity",
           "Value": "sha256-Jtxf9L+5ITKRc1gIRl4VbUpGkRNfOBXjYTdhJD4facM="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin.js",
+      "AssetFile": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\js\\admin.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1839"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BC91p4HtWQfSsS+bUOM5dPXfuL4jpvn5sie0GZoNVzw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Sep 2025 14:34:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-BC91p4HtWQfSsS+bUOM5dPXfuL4jpvn5sie0GZoNVzw="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin.k22iidtui1.js",
+      "AssetFile": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\wwwroot\\js\\admin.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1839"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BC91p4HtWQfSsS+bUOM5dPXfuL4jpvn5sie0GZoNVzw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 01 Sep 2025 14:34:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "k22iidtui1"
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-BC91p4HtWQfSsS+bUOM5dPXfuL4jpvn5sie0GZoNVzw="
         }
       ]
     },
