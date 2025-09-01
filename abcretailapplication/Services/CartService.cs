@@ -11,8 +11,8 @@ namespace abcretailapplication.Services
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ProductService _productService;
         private const string CartSessionKey = "ShoppingCart";
-        private const decimal TaxRate = 0.15m; // 15% tax
-        private const decimal DeliveryFee = 50.00m; // Fixed delivery fee
+        private const double TaxRate = 0.15; // 15% tax
+        private const double DeliveryFee = 50.00; // Fixed delivery fee
 
         private ISession Session => _httpContextAccessor.HttpContext.Session;
 

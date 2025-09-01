@@ -14,10 +14,10 @@ namespace abcretailapplication.Models
         [IgnoreDataMember]
         public List<OrderItem> Items { get; set; } = new List<OrderItem>();
 
-        public decimal TotalAmount { get; set; } // This will act as the subtotal
-        public decimal Tax { get; set; }
-        public decimal DeliveryFee { get; set; }
-        public decimal GrandTotal { get; set; }
+        public double TotalAmount { get; set; } // This will act as the subtotal
+        public double Tax { get; set; }
+        public double DeliveryFee { get; set; }
+        public double GrandTotal { get; set; }
 
         public DateTime OrderDate { get; set; } = DateTime.UtcNow;
         public string Status { get; set; } = "Pending";

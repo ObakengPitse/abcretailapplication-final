@@ -9,7 +9,7 @@ namespace abcretailapplication.Models
         public string Id { get; set; } = Guid.NewGuid().ToString();
         public string Name { get; set; }
         public string Description { get; set; }
-        public decimal Price { get; set; }
+        public double Price { get; set; }
         public int Quantity { get; set; }
         [IgnoreDataMember]
         public IFormFile ImageFile { get; set; }
