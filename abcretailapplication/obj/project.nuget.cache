@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "uWrcVGer3aU=",
+  "dgSpecHash": "CEQQnbrRvTk=",
   "success": true,
-  "projectFilePath": "C:\\Users\\samsm\\Downloads\\abcretailapplication 1\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj",
+  "projectFilePath": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\samsm\\.nuget\\packages\\azure.core\\1.44.1\\azure.core.1.44.1.nupkg.sha512",
     "C:\\Users\\samsm\\.nuget\\packages\\azure.data.tables\\12.11.0\\azure.data.tables.12.11.0.nupkg.sha512",

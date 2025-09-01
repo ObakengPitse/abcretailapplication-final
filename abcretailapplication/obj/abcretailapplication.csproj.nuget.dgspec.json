@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\samsm\\Downloads\\abcretailapplication 1\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj": {}
+    "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj": {}
   },
   "projects": {
-    "C:\\Users\\samsm\\Downloads\\abcretailapplication 1\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj": {
+    "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\samsm\\Downloads\\abcretailapplication 1\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj",
+        "projectUniqueName": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj",
         "projectName": "abcretailapplication",
-        "projectPath": "C:\\Users\\samsm\\Downloads\\abcretailapplication 1\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj",
+        "projectPath": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\abcretailapplication.csproj",
         "packagesPath": "C:\\Users\\samsm\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\samsm\\Downloads\\abcretailapplication 1\\abcretailapplication\\abcretailapplication\\obj\\",
+        "outputPath": "D:\\RiderProjects\\abcretailapplication\\abcretailapplication\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\samsm\\AppData\\Roaming\\NuGet\\NuGet.Config"
