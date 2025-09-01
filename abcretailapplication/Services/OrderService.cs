@@ -22,10 +22,10 @@ namespace abcretailapplication.Services
             var orderItemsTableClient = _storageService.GetTableClient("OrderItems");
 
             // Calculate total and update product quantities
-            double total = 0;
+            decimal total = 0;
             foreach (var item in order.Items)
             {
-                var product = await _productService.GetProductByIdAsync(item.ProductId);
+                var product = await _productService.GetProductByIdAsync(item.RowKey);
                 if (product.Quantity < item.Quantity)
                     throw new Exception($"Insufficient quantity for product {product.Name}");
 
@@ -38,7 +38,7 @@ namespace abcretailapplication.Services
                 total += item.Price * item.Quantity;
             }
 
-            order.TotalAmount = total;
+            order.SubtotalAmount = total;
             order.CustomerId = customerId;
 
             // Save the main order record
@@ -47,15 +47,15 @@ namespace abcretailapplication.Services
             // Save each order item as a separate entity
             foreach (var item in order.Items)
             {
-                item.PartitionKey = order.Id; // Group items by OrderId
-                item.RowKey = item.ProductId; // Uniquely identify item within the order
-                item.OrderId = order.Id;
+                item.PartitionKey = order.RowKey; // Group items by OrderId
+                item.RowKey = item.RowKey; // Uniquely identify item within the order
+                item.RowKey = order.RowKey;
                 await orderItemsTableClient.AddEntityAsync(item);
             }
 
             // Add order to queue for processing
             var queueClient = _storageService.GetQueueClient("order-queue");
-            var message = JsonSerializer.Serialize(new { OrderId = order.Id, CustomerId = customerId });
+            var message = JsonSerializer.Serialize(new { OrderId = order.RowKey, CustomerId = customerId });
             await queueClient.SendMessageAsync(Convert.ToBase64String(Encoding.UTF8.GetBytes(message)));
 
             return order;
@@ -70,7 +70,7 @@ namespace abcretailapplication.Services
 
             foreach (var order in orders)
             {
-                order.Items = await orderItemsTableClient.QueryAsync<OrderItem>(i => i.PartitionKey == order.Id).ToListAsync();
+                order.Items = await orderItemsTableClient.QueryAsync<OrderItem>(i => i.PartitionKey == order.RowKey).ToListAsync();
             }
 
             return orders;
@@ -85,7 +85,7 @@ namespace abcretailapplication.Services
 
             foreach (var order in orders)
             {
-                order.Items = await orderItemsTableClient.QueryAsync<OrderItem>(i => i.PartitionKey == order.Id).ToListAsync();
+                order.Items = await orderItemsTableClient.QueryAsync<OrderItem>(i => i.PartitionKey == order.RowKey).ToListAsync();
             }
 
             return orders;

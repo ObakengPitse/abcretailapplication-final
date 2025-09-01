@@ -31,7 +31,7 @@
                     <td>@item.Price.ToString("C")</td>
                     <td>
                         <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="form-inline">
-                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <input type="hidden" name="productId" value="@item.RowKey" />
                             <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control" style="width: 80px;" />
                             <button type="submit" class="btn btn-sm btn-primary ml-1">Update</button>
                         </form>
@@ -39,7 +39,7 @@
                     <td>@((item.Quantity * item.Price).ToString("C"))</td>
                     <td>
                         <form asp-controller="Cart" asp-action="RemoveFromCart" method="post">
-                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <input type="hidden" name="productId" value="@item.RowKey" />
                             <button type="submit" class="btn btn-sm btn-danger">Remove</button>
                         </form>
                     </td>
@@ -49,7 +49,7 @@
         <tfoot>
             <tr>
                 <td colspan="3" class="text-right"><strong>Total:</strong></td>
-                <td><strong>@Model.TotalAmount.ToString("C")</strong></td>
+                <td><strong>@Model.SubtotalAmount.ToString("C")</strong></td>
                 <td></td>
             </tr>
         </tfoot>

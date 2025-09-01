@@ -23,7 +23,7 @@ public class ProductService
         if (imageFile != null && imageFile.Length > 0)
         {
             var blobContainer = _storageService.GetBlobContainerClient("imagestorage");
-            var fileName = $"{product.Id}_{imageFile.FileName}";
+            var fileName = $"{product.RowKey}_{imageFile.FileName}";
             var blobClient = blobContainer.GetBlobClient(fileName);
 
             using (var stream = imageFile.OpenReadStream())
@@ -46,7 +46,7 @@ public class ProductService
         if (imageFile != null && imageFile.Length > 0)
         {
             var blobContainer = _storageService.GetBlobContainerClient("imagestorage");
-            var fileName = $"{product.Id}_{imageFile.FileName}";
+            var fileName = $"{product.RowKey}_{imageFile.FileName}";
             var blobClient = blobContainer.GetBlobClient(fileName);
 
             using (var stream = imageFile.OpenReadStream())

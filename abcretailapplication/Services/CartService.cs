@@ -11,8 +11,8 @@ namespace abcretailapplication.Services
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ProductService _productService;
         private const string CartSessionKey = "ShoppingCart";
-        private const double TaxRate = 0.15; // 15% tax
-        private const double DeliveryFee = 50.00; // Fixed delivery fee
+        private const decimal TaxRate = 0.15m; // 15% tax
+        private const decimal DeliveryFee = 50.00m; // Fixed delivery fee
 
         private ISession Session => _httpContextAccessor.HttpContext.Session;
 
@@ -25,7 +25,7 @@ namespace abcretailapplication.Services
         public async Task AddToCartAsync(string productId, int quantity)
         {
             var cart = GetCart();
-            var cartItem = cart.Items.FirstOrDefault(i => i.ProductId == productId);
+            var cartItem = cart.Items.FirstOrDefault(i => i.RowKey == productId);
 
             if (cartItem != null)
             {
@@ -38,7 +38,7 @@ namespace abcretailapplication.Services
                 {
                     cart.Items.Add(new OrderItem
                     {
-                        ProductId = product.Id,
+                        RowKey = product.RowKey,
                         ProductName = product.Name,
                         Price = product.Price,
                         Quantity = quantity
@@ -51,7 +51,7 @@ namespace abcretailapplication.Services
         public void RemoveFromCart(string productId)
         {
             var cart = GetCart();
-            var itemToRemove = cart.Items.FirstOrDefault(i => i.ProductId == productId);
+            var itemToRemove = cart.Items.FirstOrDefault(i => i.RowKey == productId);
             if (itemToRemove != null)
             {
                 cart.Items.Remove(itemToRemove);
@@ -62,7 +62,7 @@ namespace abcretailapplication.Services
         public void UpdateQuantity(string productId, int quantity)
         {
             var cart = GetCart();
-            var cartItem = cart.Items.FirstOrDefault(i => i.ProductId == productId);
+            var cartItem = cart.Items.FirstOrDefault(i => i.RowKey == productId);
 
             if (cartItem != null)
             {
@@ -96,10 +96,10 @@ namespace abcretailapplication.Services
 
         public Order CalculateOrderTotals(Order order)
         {
-            order.TotalAmount = order.Items.Sum(item => item.Price * item.Quantity);
-            order.Tax = order.TotalAmount * TaxRate;
-            order.DeliveryFee = order.Items.Any() ? DeliveryFee : 0;
-            order.GrandTotal = order.TotalAmount + order.Tax + order.DeliveryFee;
+            order.SubtotalAmount = order.Items.Sum(item => item.Price * item.Quantity);
+            order.Tax = order.SubtotalAmount * (decimal)TaxRate;
+            order.DeliveryFee = order.Items.Any() ? (decimal)DeliveryFee : 0;
+            order.GrandTotal = order.SubtotalAmount + order.Tax + order.DeliveryFee;
             return order;
         }
 

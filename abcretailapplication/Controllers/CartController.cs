@@ -56,7 +56,7 @@ namespace abcretailapplication.Controllers
                 {
                     new()
                     {
-                        ProductId = product.Id,
+                        RowKey = product.RowKey,
                         ProductName = product.Name,
                         Price = product.Price,
                         Quantity = quantity

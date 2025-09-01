@@ -1,27 +1,28 @@
 ﻿using Azure.Data.Tables;
 using Azure;
+using System;
 
-namespace abcretailapplication.Models
+namespace abcretailapplication.Models;
+
+public class Admin : ITableEntity
 {
-    public class Admin : ITableEntity
+    public string Username { get; set; }
+    public string Email { get; set; }
+    public string PasswordHash { get; set; }
+    public bool IsSuperAdmin { get; set; } = false;
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    // ITableEntity implementation
+    public string PartitionKey { get; set; } = "Admin";
+    public string RowKey { get; set; } = Guid.NewGuid().ToString();
+    public DateTimeOffset? Timestamp { get; set; }
+    public ETag ETag { get; set; }
+
+    public Admin(string username, string email, string passwordHash)
     {
-        public string Id { get; set; } = Guid.NewGuid().ToString();
-        public string Username { get; set; }
-        public string Email { get; set; }
-        public string PasswordHash { get; set; }
-        public bool IsSuperAdmin { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-        // ITableEntity implementation
-        public string PartitionKey { get; set; }
-        public string RowKey { get; set; }
-        public DateTimeOffset? Timestamp { get; set; }
-        public ETag ETag { get; set; }
-
-        public Admin()
-        {
-            PartitionKey = "Admin";
-            RowKey = Id;
-        }
+        Username = username;
+        Email = email;
+        PasswordHash = passwordHash;
     }
+    public Admin() {}
 }

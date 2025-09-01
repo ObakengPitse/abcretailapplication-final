@@ -37,20 +37,12 @@ namespace abcretailapplication.Services
             await _tableServiceClient.CreateTableIfNotExistsAsync("OrderItems");
 
             // Create blob containers if they don't exist
-            if (GetBlobContainerClient("imagestorage") == null)
-            {
-                await _blobServiceClient.CreateBlobContainerAsync("imagestorage");
-            }
-
-            if (GetBlobContainerClient("customer-files") == null)
-            {
-                await _blobServiceClient.CreateBlobContainerAsync("customer-files");
-            }
-
+            await GetBlobContainerClient("imagestorage").CreateIfNotExistsAsync();
+            await GetBlobContainerClient("customer-files").CreateIfNotExistsAsync();
 
             // Create queues if they don't exist
-            await _queueServiceClient.CreateQueueAsync("order-queue");
-            await _queueServiceClient.CreateQueueAsync("email-queue");
+            await GetQueueClient("order-queue").CreateIfNotExistsAsync();
+            await GetQueueClient("email-queue").CreateIfNotExistsAsync();
         }
 
         // Blob operations

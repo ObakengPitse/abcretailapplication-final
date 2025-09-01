@@ -56,7 +56,7 @@ namespace abcretailapplication.Controllers
             // Set authentication cookie
             var claims = new List<Claim>
         {
-            new Claim(ClaimTypes.NameIdentifier, customer.Id),
+            new Claim(ClaimTypes.NameIdentifier, customer.RowKey),
             new Claim(ClaimTypes.Email, customer.Email),
             new Claim(ClaimTypes.Role, "Customer")
         };

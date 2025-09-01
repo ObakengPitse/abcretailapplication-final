@@ -51,7 +51,7 @@ namespace abcretailapplication.Controllers
                 var customerId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 var createdOrder = await _orderService.CreateOrderAsync(cart, customerId);
                 _cartService.ClearCart();
-                return RedirectToAction("OrderConfirmation", new { id = createdOrder.Id });
+                return RedirectToAction("OrderConfirmation", new { id = createdOrder.RowKey });
             }
             catch (Exception ex)
             {
@@ -82,7 +82,7 @@ namespace abcretailapplication.Controllers
             {
                 var customerId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 var createdOrder = await _orderService.CreateOrderAsync(order, customerId);
-                return RedirectToAction("OrderConfirmation", new { id = createdOrder.Id });
+                return RedirectToAction("OrderConfirmation", new { id = createdOrder.RowKey });
             }
             catch (Exception ex)
             {

@@ -74,7 +74,7 @@ namespace abcretailapplication.Controllers
                 };
 
                 var createdCustomer = await _customerService.CreateCustomerAsync(customer);
-                return CreatedAtAction(nameof(GetCustomer), new { id = createdCustomer.Id }, createdCustomer);
+                return CreatedAtAction(nameof(GetCustomer), new { id = createdCustomer.RowKey }, createdCustomer);
             }
             catch (Exception ex)
             {

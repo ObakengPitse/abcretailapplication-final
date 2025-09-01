@@ -24,12 +24,7 @@ namespace abcretailapplication.DataSeeding
                 return;
 
             // Create super admin
-            var superAdmin = new Admin
-            {
-                Username = "superadmin",
-                //Email = "admin@example.com",
-                IsSuperAdmin = true
-            };
+            var superAdmin = new Admin("superadmin", "admin@example.com", "Admin123!");
 
             await _authService.CreateAdminAsync(superAdmin, "Admin123!", true);
         }

@@ -37,7 +37,7 @@ namespace abcretailapplication.Controllers
             // Set authentication cookie
             var claims = new List<Claim>
         {
-            new Claim(ClaimTypes.NameIdentifier, admin.Id),
+            new Claim(ClaimTypes.NameIdentifier, admin.RowKey),
             new Claim(ClaimTypes.Name, admin.Username),
             new Claim(ClaimTypes.Role, admin.IsSuperAdmin ? "SuperAdmin" : "Admin")
         };

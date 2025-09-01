@@ -2,30 +2,35 @@
 using Azure.Data.Tables;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Runtime.Serialization;
 
-namespace abcretailapplication.Models
+namespace abcretailapplication.Models;
+
+public class Order : ITableEntity
 {
-    public class Order : ITableEntity
-    {
-        public string Id { get; set; } = Guid.NewGuid().ToString();
-        public string CustomerId { get; set; }
-        
-        [IgnoreDataMember]
-        public List<OrderItem> Items { get; set; } = new List<OrderItem>();
+    public string CustomerId { get; set; }
 
-        public double TotalAmount { get; set; } // This will act as the subtotal
-        public double Tax { get; set; }
-        public double DeliveryFee { get; set; }
-        public double GrandTotal { get; set; }
+    [IgnoreDataMember]
+    public List<OrderItem> Items { get; set; } = new List<OrderItem>();
 
-        public DateTime OrderDate { get; set; } = DateTime.UtcNow;
-        public string Status { get; set; } = "Pending";
+    [Column(TypeName = "decimal(18, 2)")]
+    public decimal SubtotalAmount { get; set; } // This will act as the subtotal
+    [Column(TypeName = "decimal(18, 2)")]
+    public decimal Tax { get; set; }
+    [Column(TypeName = "decimal(18, 2)")]
+    public decimal DeliveryFee { get; set; }
+    [Column(TypeName = "decimal(18, 2)")]
+    public decimal GrandTotal { get; set; }
 
-        // ITableEntity properties
-        public string PartitionKey { get; set; } = "Order";
-        public string RowKey { get => Id; set => Id = value; }
-        public DateTimeOffset? Timestamp { get; set; }
-        public ETag ETag { get; set; }
-    }
+    public DateTimeOffset OrderDate { get; set; } = DateTimeOffset.UtcNow;
+    public string Status { get; set; } = "Pending";
+
+    // ITableEntity properties
+    public string PartitionKey { get; set; } = "Order";
+    public string RowKey { get; set; } = Guid.NewGuid().ToString();
+    public DateTimeOffset? Timestamp { get; set; }
+    public ETag ETag { get; set; }
+    
+    public Order() {}
 }

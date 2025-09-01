@@ -63,7 +63,7 @@ namespace abcretailapplication.Services
         public async Task<Customer> CreateCustomerAsync(Customer customer)
         {
             customer.PartitionKey = "Customer";
-            customer.RowKey = customer.Id;
+            customer.RowKey = customer.RowKey;
             await _tableClient.AddEntityAsync(customer);
             return customer;
         }
@@ -71,7 +71,7 @@ namespace abcretailapplication.Services
         public async Task<Customer> UpdateCustomerAsync(Customer customer)
         {
             customer.PartitionKey = "Customer";
-            customer.RowKey = customer.Id;
+            customer.RowKey = customer.RowKey;
             await _tableClient.UpdateEntityAsync(customer, ETag.All, TableUpdateMode.Replace);
             return customer;
         }
